@@ -2,589 +2,721 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
-<title>Chatgram</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:#000;font-family:-apple-system,'Helvetica Neue',sans-serif;color:#fff;overflow:hidden;height:100vh}
-::-webkit-scrollbar{width:0}
-input,textarea{font-family:-apple-system,'Helvetica Neue',sans-serif}
-input::placeholder,textarea::placeholder{color:#555}
-@keyframes popIn{from{opacity:0;transform:scale(0.85)}to{opacity:1;transform:scale(1)}}
-@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-@keyframes heartPop{0%{transform:scale(1)}50%{transform:scale(1.6)}100%{transform:scale(1)}}
-.msg-anim{animation:popIn 0.18s ease}
-.fade-in{animation:fadeIn 0.22s ease}
-.slide-up{animation:slideUp 0.25s ease}
-.heart-pop{animation:heartPop 0.3s ease}
-</style>
-</head>
-<body>
-<div id="root"></div>
-<script type="text/babel">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="theme-color" content="#080010"/>
+<meta name="description" content="Our private world 💕"/>
+<!-- Security: prevent indexing by search engines -->
+<meta name="robots" content="noindex, nofollow"/>
+<title>Yash 💌 Dhanu</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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" style="width:52px;height:52px;border-radius:50%;object-fit:cover" /></div>
+          <div class="tinfo">
+            <div class="tname" id="tname">Nothing playing</div>
+            <div class="tartist" id="tartist">—</div>
+            <div class="tcount" id="tcount"></div>
+          </div>
+        </div>
+        <div class="viz" id="viz"></div>
+        <div class="prog" id="prog"><div class="prog-f" id="progF"></div></div>
+        <div class="times"><span id="tel">0:00</span><span id="tdu">0:00</span></div>
+        <div class="ctrls">
+          <button class="ctl" id="shuffleBtn" onclick="toggleShuffle()" title="Shuffle">🔀</button>
+          <button class="ctl" onclick="skip(-1)" title="Previous">⏮</button>
+          <button class="ppbtn" id="ppbtn" onclick="togglePlay()">▶️</button>
+          <button class="ctl" onclick="skip(1)" title="Next">⏭</button>
+          <button class="ctl" id="repeatBtn" onclick="toggleRepeat()" title="Repeat">🔁</button>
+        </div>
+        <div class="vol">
+          <span class="vi">🔈</span>
+          <input type="range" id="vol" min="0" max="100" value="80" oninput="setVol(this.value)"/>
+          <span class="vi">🔊</span>
+        </div>
+      </div>
+      <div style="padding:8px 14px 0;flex-shrink:0;position:relative;z-index:1">
+        <div class="link-card">
+          <span style="font-size:15px">🔗</span>
+          <input class="link-input" id="linkInput" placeholder="Paste YouTube / Spotify link…" onkeydown="if(event.key==='Enter')loadLink()"/>
+          <button class="link-btn" onclick="loadLink()">Load</button>
+        </div>
+        <div class="yt-embed" id="ytEmbed"></div>
+      </div>
+      <div class="pls" style="position:relative;z-index:1">
+        <div class="pls-top">
+          <span class="pls-lbl" id="plslbl">OUR PLAYLIST · 0 SONGS</span>
+          <button class="addbtn" onclick="document.getElementById('fin').click()">🌹 Add Songs</button>
+        </div>
+        <input type="file" id="fin" multiple accept="audio/*" onchange="addFiles(this.files)" style="display:none"/>
+        <div class="dz" id="dz" onclick="document.getElementById('fin').click()">
+          <div class="dz-icon">🌹</div>
+          <div class="dz-t">Add your favourite songs</div>
+          <div class="dz-s">MP3 · M4A · WAV · FLAC · OGG</div>
+        </div>
+        <input class="srch" type="text" placeholder="🔍 Search our songs…" id="srch" oninput="renderSongs()" style="display:none"/>
+        <div class="slist" id="slist">
+          <div class="empty">
+            <div class="ei">🎶</div>
+            <p class="et">Add your favourite Tamil songs<br/>and vibe together 💕</p>
+          </div>
+        </div>
+      </div>
+    </div>
 
-const SUPABASE_URL = "https://tmxwfppwabhcqvuccovx.supabase.co";
-const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRteHdmcHB3YWJoY3F2dWNjb3Z4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY3NTc5NjQsImV4cCI6MjA5MjMzMzk2NH0.N5tbcGIpR01ebJiB7DHs50DOhN8pqePKJ7ho7nLmtKA";
+    <!-- CHAT -->
+    <div class="screen" id="chat-screen">
+      <div id="chat-root"></div>
+    </div>
+     <!-- specil -->
+    <div class="screen" id="special-screen">
+  <div id="special-root" style="flex:1; overflow-y:auto; padding:16px;"></div>
+</div>
+  </div>
+  <!-- mood -->
+  <div class="screen" id="mood-screen">
+  <div id="mood-root" style="flex:1; overflow-y:auto; padding:16px;"></div>
+</div>
+
+</div>
+<audio id="aud"></audio>
+
+<!-- PETALS -->
+<script>
+(function(){
+  const c=document.getElementById('petals');
+  const p=['🌸','🌹','🌺','💮','🌷','✨','💫'];
+  for(let i=0;i<14;i++){
+    const el=document.createElement('div');
+    el.className='petal';
+    el.textContent=p[Math.floor(Math.random()*p.length)];
+    el.style.cssText=`left:${Math.random()*100}vw;animation-duration:${9+Math.random()*14}s;animation-delay:${Math.random()*14}s;font-size:${9+Math.random()*9}px;`;
+    c.appendChild(el);
+  }
+})();
+</script>
+
+<!-- VIEWPORT FIX -->
+<script>
+if(window.visualViewport){
+  const app=document.querySelector('.app');
+  const fix=()=>{
+    const h=window.visualViewport.height,t=window.visualViewport.offsetTop;
+    app.style.height=h+'px';app.style.top=t+'px';
+    if(document.activeElement&&['INPUT','TEXTAREA'].includes(document.activeElement.tagName))
+      setTimeout(()=>document.activeElement.scrollIntoView({block:'nearest',behavior:'instant'}),50);
+  };
+  window.visualViewport.addEventListener('resize',fix);
+  window.visualViewport.addEventListener('scroll',fix);
+  fix();
+}
+</script>
+
+<!-- MUSIC ENGINE -->
+<script>
+const COLORS=['#ff5f8f','#f7c85a','#ff90b3','#ffb347','#e879f9','#fb7185','#f472b6','#fbbf24','#a78bfa','#34d399'];
+let songs=[],cur=-1,isPlaying=false,shuffleMode=false,repeatMode=0;
+let favs=JSON.parse(localStorage.getItem('yd_favs')||'[]');
+const aud=document.getElementById('aud');
+let audioCtx=null,sourceNode=null;
+
+function initAudio(){
+  if(audioCtx)return;
+  audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  sourceNode=audioCtx.createMediaElementSource(aud);
+  sourceNode.connect(audioCtx.destination);
+}
+
+const vizEl=document.getElementById('viz');
+let vizBars=[];
+for(let i=0;i<18;i++){const b=document.createElement('div');b.className='vbar';b.style.height='3px';vizEl.appendChild(b);vizBars.push(b);}
+let vizInt=null;
+function startViz(){if(vizInt)return;vizInt=setInterval(()=>{vizBars.forEach((b,i)=>{b.style.height=(isPlaying?(3+Math.random()*20):3)+'px';});},85);}
+function stopViz(){clearInterval(vizInt);vizInt=null;vizBars.forEach(b=>b.style.height='3px');}
+
+function loadLink(){
+  const v=document.getElementById('linkInput').value.trim();if(!v)return;
+  const ytM=v.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  const spM=v.match(/open\.spotify\.com\/(track|album|playlist)\/([A-Za-z0-9]+)/);
+  const e=document.getElementById('ytEmbed');
+  if(ytM){
+    e.innerHTML=`<iframe src="https://www.youtube.com/embed/${ytM[1]}?autoplay=1" allow="autoplay;encrypted-media" allowfullscreen style="width:100%;height:100%;border:none"></iframe>`;
+    e.style.display='';
+    document.getElementById('pillTxt').textContent='YouTube';
+    document.getElementById('pill').classList.add('on');
+  } else if(spM){
+    e.innerHTML=`<iframe src="https://open.spotify.com/embed/${spM[1]}/${spM[2]}" allow="autoplay;clipboard-write;encrypted-media;fullscreen;picture-in-picture" loading="lazy" style="width:100%;height:100%;border:none;border-radius:14px"></iframe>`;
+    e.style.display='';
+  } else {
+    alert('Please enter a valid YouTube or Spotify link.');
+  }
+  document.getElementById('linkInput').value='';
+}
+
+function goTab(t){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById(t+'-screen').classList.add('on');
+  document.querySelectorAll('.tab')[t==='music'?0:1].classList.add('on');
+}
+function toggleShuffle(){shuffleMode=!shuffleMode;document.getElementById('shuffleBtn').classList.toggle('active-mode',shuffleMode);}
+function toggleRepeat(){repeatMode=(repeatMode+1)%3;const b=document.getElementById('repeatBtn');b.classList.toggle('active-mode',repeatMode>0);b.textContent=repeatMode===2?'🔂':'🔁';}
+
+function addFiles(files){
+  Array.from(files).forEach(f=>{
+    if(!f.type.startsWith('audio/'))return;
+    if(songs.find(s=>s.fn===f.name))return;
+    const url=URL.createObjectURL(f);
+    const raw=f.name.replace(/\.[^/.]+$/,'').replace(/[-_]/g,' ');
+    let title=raw,artist='Unknown';
+    if(raw.includes(' - ')){const p=raw.split(' - ');artist=p[0].trim();title=p.slice(1).join(' - ').trim();}
+    const color=COLORS[songs.length%COLORS.length];
+    const song={id:Date.now()+Math.random(),fn:f.name,title,artist,url,color,dur:0};
+    const tmp=new Audio(url);tmp.addEventListener('loadedmetadata',()=>{song.dur=tmp.duration;renderSongs();});
+    songs.push(song);
+  });
+  document.getElementById('fin').value='';
+  document.getElementById('dz').style.display=songs.length?'none':'';
+  document.getElementById('srch').style.display=songs.length?'block':'none';
+  renderSongs();
+}
+
+const dz=document.getElementById('dz');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag');});
+dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));
+dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag');addFiles(e.dataTransfer.files);});
+
+function toggleFav(i,e){
+  e.stopPropagation();const id=songs[i].id+'';
+  if(favs.includes(id))favs=favs.filter(f=>f!==id);else favs.push(id);
+  localStorage.setItem('yd_favs',JSON.stringify(favs));renderSongs();
+}
+
+function renderSongs(){
+  const q=document.getElementById('srch').value.toLowerCase();
+  const list=document.getElementById('slist');
+  document.getElementById('plslbl').textContent=`OUR PLAYLIST · ${songs.length} SONG${songs.length!==1?'S':''}`;
+  if(!songs.length){
+    list.innerHTML=`<div class="empty"><div class="ei">🎶</div><p class="et">Add your favourite Tamil songs<br/>and vibe together 💕</p></div>`;
+    return;
+  }
+  let vis=songs.filter(s=>s.title.toLowerCase().includes(q)||s.artist.toLowerCase().includes(q));
+  if(!vis.length){list.innerHTML=`<div class="empty"><div class="ei">🔍</div><p class="et">No songs found</p></div>`;return;}
+  list.innerHTML=vis.map(s=>{
+    const i=songs.indexOf(s);const isFav=favs.includes(s.id+'');
+    return`<div class="sitem${i===cur?' pl':''}${isFav?' fav':''}" onclick="playSong(${i})">
+      <div class="savatar" style="background:linear-gradient(135deg,${s.color}44,#150025)">
+        <div class="mwv"><div class="mwb mw1"></div><div class="mwb mw2"></div><div class="mwb mw3"></div></div>
+        <span class="snum" style="font-size:10px;color:rgba(255,240,245,0.3);font-weight:700">${i+1}</span>
+      </div>
+      <div class="smeta"><div class="stitle">${s.title}</div><div class="ssub">${s.artist}</div></div>
+      <span class="sdur">${fmt(s.dur)}</span>
+      <button class="fav-star" onclick="toggleFav(${i},event)">${isFav?'💛':'🤍'}</button>
+      <button class="delbtn" onclick="event.stopPropagation();delSong(${i})">✕</button>
+    </div>`;
+  }).join('');
+}
+
+function delSong(i){
+  if(i===cur){aud.pause();isPlaying=false;cur=-1;document.getElementById('playerCard').style.display='none';stopViz();}
+  else if(i<cur)cur--;
+  URL.revokeObjectURL(songs[i].url);songs.splice(i,1);
+  if(!songs.length){document.getElementById('dz').style.display='';document.getElementById('srch').style.display='none';}
+  renderSongs();
+}
+
+function playSong(i){
+  if(i<0||i>=songs.length)return;
+  cur=i;initAudio();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  aud.src=songs[i].url;aud.volume=document.getElementById('vol').value/100;
+  aud.play();isPlaying=true;document.getElementById('playerCard').style.display='';
+  startViz();syncUI();renderSongs();
+}
+
+function togglePlay(){
+  if(!songs.length)return;
+  if(cur===-1){playSong(0);return;}
+  if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();
+  if(isPlaying){aud.pause();isPlaying=false;stopViz();}
+  else{aud.play();isPlaying=true;startViz();}
+  syncUI();
+}
+
+function skip(d){
+  if(!songs.length)return;
+  const next=shuffleMode?Math.floor(Math.random()*songs.length):(cur+d+songs.length)%songs.length;
+  playSong(next);
+}
+
+function setVol(v){
+  aud.volume=v/100;
+  document.getElementById('vol').style.background=`linear-gradient(90deg,#ff5f8f ${v}%,rgba(255,255,255,.08) ${v}%)`;
+}
+
+aud.addEventListener('timeupdate',()=>{
+  if(!aud.duration)return;
+  const p=(aud.currentTime/aud.duration)*100;
+  document.getElementById('progF').style.width=p+'%';
+  document.getElementById('tel').textContent=fmt(aud.currentTime);
+  document.getElementById('tdu').textContent=fmt(aud.duration);
+});
+aud.addEventListener('ended',()=>{
+  if(repeatMode===2){aud.currentTime=0;aud.play();}
+  else if(cur<songs.length-1||repeatMode===1)skip(1);
+  else{isPlaying=false;stopViz();syncUI();}
+});
+aud.addEventListener('play',()=>{isPlaying=true;startViz();syncUI();});
+aud.addEventListener('pause',()=>{isPlaying=false;stopViz();syncUI();});
+
+document.getElementById('prog').addEventListener('click',e=>{
+  if(!aud.duration)return;
+  const r=e.currentTarget.getBoundingClientRect();
+  aud.currentTime=((e.clientX-r.left)/r.width)*aud.duration;
+});
+
+function syncUI(){
+  const s=songs[cur];
+  if(s){
+    document.getElementById('tname').textContent=s.title;
+    document.getElementById('tartist').textContent=s.artist;
+    document.getElementById('tcount').textContent=`Track ${cur+1} of ${songs.length}`;
+    document.getElementById('disc').style.background=`conic-gradient(${s.color},#0e0018,${s.color}88,#080010,${s.color})`;
+    document.getElementById('pillTxt').textContent=s.title;
+  }
+  document.getElementById('ppbtn').textContent=isPlaying?'⏸️':'▶️';
+  document.getElementById('disc').classList.toggle('spin',isPlaying);
+  document.getElementById('pill').classList.toggle('on',isPlaying&&!!s);
+}
+
+function fmt(s){
+  if(!s||isNaN(s))return'0:00';
+  return`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+}
+</script>
+
+   <script type="text/babel" data-presets="react">
+const SUPABASE_URL = "https://tazfuqkrysgnbxbsvpei.supabase.co";
+const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRhemZ1cWtyeXNnbmJ4YnN2cGVpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc5NTAzOTYsImV4cCI6MjA5MzUyNjM5Nn0.0M2BLKaYihJTisXAA8SdF1NICCQwpfCYuRchGKg0IQM";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
 
-const hashPw = async(pw) => {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw+"cg_salt_2024"));
-  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+const USERS = {
+  yash: { id: "user_yash", username: "Yash", emoji: "𓁇𓁋", color: "#ff5f8f" },
+  dhanu: { id: "user_dhanu", username: "Dhanu", emoji: "👩‍🎤", color: "#f7c85a" }
 };
 
-const AVATARS = ["😊","🌸","🏔️","🍜","🌙","🎨","🦁","🐼","🦊","🐸","🌺","⚡","🔥","💎","🎭","🦋","👑","🌈","🎯","🦄"];
-const COLORS  = ["#60a5fa","#f472b6","#fb923c","#34d399","#a78bfa","#fbbf24","#f87171","#38bdf8","#e879f9","#4ade80"];
-const REACTIONS = ["❤️","😂","😮","😢","😡","👍","🔥","👏"];
-const WALLPAPERS = ["#000000","#0d1117","#1a0a2e","#0a1a2e","#1a1a0a","#2a0a0a"];
+// Login Screen Component
+function LoginScreen({ onLogin }) {
+  const [selected, setSelected] = React.useState(null);
+  const [password, setPassword] = React.useState("");
+  const [error, setError] = React.useState("");
 
-const { useState, useEffect, useRef, useCallback } = React;
-
-// ── Components ────────────────────────────────────────────────────────────────
-const Spinner = () => <div style={{width:20,height:20,border:"2px solid #333",borderTop:"2px solid #fff",borderRadius:"50%",animation:"spin 0.7s linear infinite"}}/>;
-
-const Avatar = ({ user, size=40, ring=false, online=false }) => (
-  <div style={{position:"relative",flexShrink:0}}>
-    {ring && <div style={{position:"absolute",inset:-2,borderRadius:"50%",background:"linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)",zIndex:0}}/>}
-    <div style={{width:size,height:size,borderRadius:"50%",background:`linear-gradient(135deg,${user?.color||"#60a5fa"}44,${user?.color||"#60a5fa"})`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:size*0.42,position:"relative",zIndex:1,border:ring?"2px solid #000":"none"}}>{user?.avatar||"😊"}</div>
-    {online && <div style={{position:"absolute",bottom:ring?3:1,right:ring?3:1,width:size*0.28,height:size*0.28,borderRadius:"50%",background:"#22c55e",border:"2px solid #000",zIndex:2}}/>}
-  </div>
-);
-
-const Modal = ({ children, onClose }) => (
-  <div onClick={onClose} style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.8)",display:"flex",alignItems:"flex-end",justifyContent:"center",zIndex:1000,backdropFilter:"blur(4px)"}}>
-    <div onClick={e=>e.stopPropagation()} className="slide-up" style={{background:"#111",borderRadius:"20px 20px 0 0",padding:24,width:"100%",maxWidth:430,paddingBottom:40}}>
-      {children}
-    </div>
-  </div>
-);
-
-// ── Main App ──────────────────────────────────────────────────────────────────
-function App() {
-  const [profile, setProfile] = useState(()=>{ try{return JSON.parse(localStorage.getItem("cg_profile"));}catch{return null;} });
-  const [profiles, setProfiles] = useState([]);
-  const [messages, setMessages] = useState([]);
-  const [activeUser, setActiveUser] = useState(null);
-  const [input, setInput] = useState("");
-  const [authMode, setAuthMode] = useState("login");
-  const [form, setForm] = useState({username:"",password:"",avatar:"😊",error:"",loading:false});
-  const [onlineIds, setOnlineIds] = useState(new Set());
-  const [typingIds, setTypingIds] = useState(new Set());
-  const [screen, setScreen] = useState("chats"); // chats | search | profile
-  const [searchQuery, setSearchQuery] = useState("");
-  const [replyTo, setReplyTo] = useState(null);
-  const [editMsg, setEditMsg] = useState(null);
-  const [msgMenu, setMsgMenu] = useState(null); // {msg, x, y}
-  const [reactionPicker, setReactionPicker] = useState(null);
-  const [wallpaper, setWallpaper] = useState(()=>localStorage.getItem("cg_wallpaper")||"#000000");
-  const [darkMode, setDarkMode] = useState(()=>localStorage.getItem("cg_dark")!=="false");
-  const [showProfile, setShowProfile] = useState(false);
-  const [editProfile, setEditProfile] = useState(false);
-  const [profileForm, setProfileForm] = useState({username:"",bio:"",avatar:"😊",password:"",newPassword:""});
-  const [showWallpaperPicker, setShowWallpaperPicker] = useState(false);
-  const [notification, setNotification] = useState(null);
-  const [blockedIds, setBlockedIds] = useState(()=>{ try{return JSON.parse(localStorage.getItem("cg_blocked"))||[];}catch{return[];} });
-  const [hideOnline, setHideOnline] = useState(()=>localStorage.getItem("cg_hide_online")==="true");
-  const [hideRead, setHideRead] = useState(()=>localStorage.getItem("cg_hide_read")==="true");
-  const typingTimer = useRef(null);
-  const bottomRef = useRef(null);
-  const channelRef = useRef(null);
-  const inputRef = useRef(null);
-
-  const bg = darkMode ? "#000" : "#f0f0f5";
-  const cardBg = darkMode ? "#111" : "#fff";
-  const border = darkMode ? "#1a1a1a" : "#e0e0e0";
-  const textColor = darkMode ? "#fff" : "#111";
-  const subColor = darkMode ? "#555" : "#999";
-
-  const showNotif = (msg) => { setNotification(msg); setTimeout(()=>setNotification(null),2500); };
-
-  // Load data
-  useEffect(()=>{
-    if(!profile) return;
-    sb.from("profiles").select("*").then(({data})=>{ if(data) setProfiles(data); });
-    sb.from("messages").select("*").or(`from_id.eq.${profile.id},to_id.eq.${profile.id}`).order("created_at",{ascending:true}).then(({data})=>{ if(data) setMessages(data); });
-  },[profile]);
-
-  // Realtime
-  useEffect(()=>{
-    if(!profile) return;
-    const ch = sb.channel("cg_main_"+profile.id)
-      .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:`to_id=eq.${profile.id}`},(p)=>{
-        setMessages(prev=>prev.find(m=>m.id===p.new.id)?prev:[...prev,p.new]);
-        if(!blockedIds.includes(p.new.from_id)){
-          const sender = profiles.find(u=>u.id===p.new.from_id);
-          showNotif(`${sender?.username||"Someone"}: ${p.new.text}`);
-        }
-        setProfiles(prev=>{ if(!prev.find(u=>u.id===p.new.from_id)){ sb.from("profiles").select("*").eq("id",p.new.from_id).single().then(({data})=>{ if(data) setProfiles(pp=>[...pp,data]); }); } return prev; });
-      })
-      .on("postgres_changes",{event:"UPDATE",schema:"public",table:"messages"},(p)=>{
-        setMessages(prev=>prev.map(m=>m.id===p.new.id?p.new:m));
-      })
-      .on("postgres_changes",{event:"DELETE",schema:"public",table:"messages"},(p)=>{
-        setMessages(prev=>prev.filter(m=>m.id!==p.old.id));
-      })
-      .on("presence",{event:"sync"},()=>{
-        if(!hideOnline){ const state=ch.presenceState(); setOnlineIds(new Set(Object.values(state).flat().map(p=>p.user_id))); }
-      })
-      .on("broadcast",{event:"typing"},({payload})=>{
-        setTypingIds(s=>new Set([...s,payload.user_id]));
-        setTimeout(()=>setTypingIds(s=>{ const n=new Set(s); n.delete(payload.user_id); return n; }),2000);
-      })
-      .subscribe(async(status)=>{ if(status==="SUBSCRIBED"&&!hideOnline) await ch.track({user_id:profile.id}); });
-    channelRef.current=ch;
-    return ()=>sb.removeChannel(ch);
-  },[profile,blockedIds,hideOnline]);
-
-  useEffect(()=>{ bottomRef.current?.scrollIntoView({behavior:"smooth"}); },[messages,activeUser]);
-
-  // Auth
-  const signup = async()=>{
-    if(!form.username.trim()) return setForm(f=>({...f,error:"Enter a username"}));
-    if(form.password.length<3) return setForm(f=>({...f,error:"Password min 3 chars"}));
-    setForm(f=>({...f,loading:true,error:""}));
-    const {data:ex} = await sb.from("profiles").select("id").eq("username",form.username.trim()).maybeSingle();
-    if(ex) return setForm(f=>({...f,error:"Username taken",loading:false}));
-    const hashed=await hashPw(form.password);
-    const color=COLORS[Math.floor(Math.random()*COLORS.length)];
-    const {data,error}=await sb.from("profiles").insert({id:crypto.randomUUID(),username:form.username.trim(),avatar:form.avatar,color,bio:"Hey there! 👋",password_hash:hashed}).select().single();
-    if(error) return setForm(f=>({...f,error:error.message,loading:false}));
-    localStorage.setItem("cg_profile",JSON.stringify(data));
-    setProfile(data); setForm(f=>({...f,loading:false}));
-  };
-
-  const login = async()=>{
-    if(!form.username.trim()||!form.password) return setForm(f=>({...f,error:"Fill all fields"}));
-    setForm(f=>({...f,loading:true,error:""}));
-    const hashed=await hashPw(form.password);
-    const {data}=await sb.from("profiles").select("*").eq("username",form.username.trim()).eq("password_hash",hashed).maybeSingle();
-    if(!data) return setForm(f=>({...f,error:"Wrong username or password",loading:false}));
-    localStorage.setItem("cg_profile",JSON.stringify(data));
-    setProfile(data); setForm(f=>({...f,loading:false}));
-  };
-
-  const logout = async()=>{
-    if(channelRef.current) await channelRef.current.untrack();
-    localStorage.removeItem("cg_profile");
-    setProfile(null); setActiveUser(null); setMessages([]); setProfiles([]);
-  };
-
-  // Messaging
-  const sendMessage = async()=>{
-    if(!input.trim()||!activeUser||!profile) return;
-    const text=input.trim(); setInput(""); setReplyTo(null); clearTimeout(typingTimer.current);
-
-    if(editMsg){
-      await sb.from("messages").update({text,edited:true}).eq("id",editMsg.id);
-      setMessages(prev=>prev.map(m=>m.id===editMsg.id?{...m,text,edited:true}:m));
-      setEditMsg(null); return;
+  const handleLogin = () => {
+    if (!selected) {
+      setError("Please select a user");
+      return;
     }
-
-    const opt={id:"opt-"+Date.now(),from_id:profile.id,to_id:activeUser.id,text,created_at:new Date().toISOString(),reply_to:replyTo?.id||null,reply_text:replyTo?.text||null};
-    setMessages(prev=>[...prev,opt]);
-    const {data,error}=await sb.from("messages").insert({from_id:profile.id,to_id:activeUser.id,text,reply_to:replyTo?.id||null,reply_text:replyTo?.text||null}).select().single();
-    if(!error&&data) setMessages(prev=>prev.map(m=>m.id===opt.id?data:m));
-  };
-
-  const deleteMessage = async(msg)=>{
-    await sb.from("messages").delete().eq("id",msg.id);
-    setMessages(prev=>prev.filter(m=>m.id!==msg.id));
-    setMsgMenu(null); showNotif("Message deleted");
-  };
-
-  const addReaction = async(msg,emoji)=>{
-    await sb.from("messages").update({reaction:emoji}).eq("id",msg.id);
-    setMessages(prev=>prev.map(m=>m.id===msg.id?{...m,reaction:emoji}:m));
-    setReactionPicker(null); setMsgMenu(null);
-  };
-
-  const handleTyping=(val)=>{
-    setInput(val);
-    if(!profile||!channelRef.current) return;
-    channelRef.current.send({type:"broadcast",event:"typing",payload:{user_id:profile.id}});
-    clearTimeout(typingTimer.current);
-    typingTimer.current=setTimeout(()=>{},1500);
-  };
-
-  const saveProfile = async()=>{
-    const updates={};
-    if(profileForm.username.trim()&&profileForm.username!==profile.username) updates.username=profileForm.username.trim();
-    if(profileForm.bio.trim()) updates.bio=profileForm.bio.trim();
-    if(profileForm.avatar!==profile.avatar) updates.avatar=profileForm.avatar;
-    if(profileForm.newPassword&&profileForm.password){
-      const hashed=await hashPw(profileForm.password);
-      if(hashed!==profile.password_hash){ showNotif("Wrong current password"); return; }
-      updates.password_hash=await hashPw(profileForm.newPassword);
+    // Hardcoded simple check for demo
+    if ((selected === 'yash' && password === 'yash123') || (selected === 'dhanu' && password === 'dhanu123')) {
+      onLogin(selected);
+    } else {
+      setError("Wrong password");
     }
-    if(Object.keys(updates).length===0){ setEditProfile(false); return; }
-    const {data,error}=await sb.from("profiles").update(updates).eq("id",profile.id).select().single();
-    if(error){ showNotif("Error: "+error.message); return; }
-    const updated={...profile,...data};
-    localStorage.setItem("cg_profile",JSON.stringify(updated));
-    setProfile(updated); setEditProfile(false); showNotif("Profile updated ✓");
   };
 
-  const toggleBlock=(uid)=>{
-    const newBlocked=blockedIds.includes(uid)?blockedIds.filter(id=>id!==uid):[...blockedIds,uid];
-    setBlockedIds(newBlocked); localStorage.setItem("cg_blocked",JSON.stringify(newBlocked));
-    showNotif(blockedIds.includes(uid)?"User unblocked":"User blocked");
-  };
-
-  // Derived
-  const getConvo=(oid)=>messages.filter(m=>((m.from_id===profile?.id&&m.to_id===oid)||(m.from_id===oid&&m.to_id===profile?.id))&&!blockedIds.includes(m.from_id)).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
-  const getLastMsg=(oid)=>{ const c=getConvo(oid); return c[c.length-1]||null; };
-  const getUnread=(oid)=>messages.filter(m=>m.from_id===oid&&m.to_id===profile?.id&&!blockedIds.includes(oid)).length;
-  const otherUsers=profiles.filter(p=>p.id!==profile?.id);
-  const visibleUsers=otherUsers.filter(u=>!blockedIds.includes(u.id));
-  const searchedUsers=searchQuery?otherUsers.filter(u=>u.username.toLowerCase().includes(searchQuery.toLowerCase())):[];
-  const isOtherTyping=activeUser&&typingIds.has(activeUser.id);
-  const totalUnread=visibleUsers.reduce((s,u)=>s+getUnread(u.id),0);
-
-  const IS={width:"100%",background:darkMode?"#1a1a1a":"#f5f5f5",border:`1px solid ${border}`,borderRadius:10,padding:"12px 14px",color:textColor,fontSize:15,outline:"none",display:"block"};
-  const BS={width:"100%",padding:"13px",background:"linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)",border:"none",borderRadius:12,color:"#fff",fontWeight:700,fontSize:15,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"};
-
-  // ══ AUTH ══════════════════════════════════════════════════════════════════
-  if(!profile) return (
-    <div style={{minHeight:"100vh",background:"#000",display:"flex",alignItems:"center",justifyContent:"center",padding:20}}>
-      <div style={{width:"100%",maxWidth:340,background:"#0a0a0a",border:"1px solid #1a1a1a",borderRadius:16,padding:"32px 24px"}}>
-        <div style={{textAlign:"center",marginBottom:24}}>
-          <div style={{fontSize:34,fontWeight:800,fontStyle:"italic",fontFamily:"Georgia,serif",background:"linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>Chatgram</div>
-          <div style={{color:"#444",fontSize:12,marginTop:4}}>No email needed ✓</div>
-        </div>
-        {authMode==="signup"&&(
-          <>
-            <div style={{color:"#888",fontSize:12,marginBottom:8}}>Pick your avatar:</div>
-            <div style={{display:"flex",flexWrap:"wrap",gap:6,marginBottom:14}}>
-              {AVATARS.map(e=><div key={e} onClick={()=>setForm(f=>({...f,avatar:e}))} style={{fontSize:20,width:36,height:36,borderRadius:8,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",background:form.avatar===e?"#1a1a2e":"#111",border:form.avatar===e?"2px solid #833ab4":"2px solid transparent"}}>{e}</div>)}
-            </div>
-          </>
-        )}
-        <input placeholder="Username" value={form.username} onChange={e=>setForm(f=>({...f,username:e.target.value,error:""}))} style={IS}/>
-        <input placeholder="Password" type="password" value={form.password} onChange={e=>setForm(f=>({...f,password:e.target.value,error:""}))} onKeyDown={e=>e.key==="Enter"&&(authMode==="login"?login():signup())} style={{...IS,marginTop:10}}/>
-        {form.error&&<div style={{color:"#e1306c",fontSize:12,marginTop:8}}>{form.error}</div>}
-        <button onClick={authMode==="login"?login:signup} disabled={form.loading} style={{...BS,marginTop:14,opacity:form.loading?0.7:1}}>
-          {form.loading?<Spinner/>:authMode==="login"?"Log In":"Create Account"}
-        </button>
-        <div style={{textAlign:"center",marginTop:14,color:"#555",fontSize:13}}>
-          {authMode==="login"?<>No account? <span style={{color:"#4f9eff",cursor:"pointer"}} onClick={()=>{setAuthMode("signup");setForm(f=>({...f,error:""}));}}>Sign up</span></>:<>Have account? <span style={{color:"#4f9eff",cursor:"pointer"}} onClick={()=>{setAuthMode("login");setForm(f=>({...f,error:""}));}}>Log in</span></>}
-        </div>
-      </div>
-    </div>
-  );
-
-  // ══ CHAT ROOM ═════════════════════════════════════════════════════════════
-  if(activeUser) return (
-    <div style={{display:"flex",flexDirection:"column",height:"100vh",background:wallpaper}} className="fade-in">
-      {/* Header */}
-      <div style={{padding:"48px 12px 12px",borderBottom:`0.5px solid ${border}`,display:"flex",alignItems:"center",gap:10,background:darkMode?"rgba(0,0,0,0.85)":"rgba(255,255,255,0.95)",backdropFilter:"blur(10px)"}}>
-        <button onClick={()=>{setActiveUser(null);setReplyTo(null);setEditMsg(null);}} style={{background:"none",border:"none",color:textColor,fontSize:28,cursor:"pointer",lineHeight:1,padding:"0 4px"}}>‹</button>
-        <div onClick={()=>setShowProfile(true)} style={{cursor:"pointer",display:"flex",alignItems:"center",gap:10,flex:1}}>
-          <Avatar user={activeUser} size={38} online={!hideOnline&&onlineIds.has(activeUser.id)}/>
-          <div>
-            <div style={{fontWeight:600,fontSize:15,color:textColor}}>{activeUser.username}</div>
-            <div style={{fontSize:12,color:isOtherTyping?"#833ab4":onlineIds.has(activeUser.id)?"#22c55e":subColor}}>
-              {isOtherTyping?"typing...":((!hideOnline&&onlineIds.has(activeUser.id))?"Active now":"Tap for info")}
-            </div>
-          </div>
-        </div>
-        <span style={{fontSize:20,cursor:"pointer",marginRight:6}} onClick={()=>setShowWallpaperPicker(true)}>🎨</span>
-        <span style={{fontSize:20,cursor:"pointer",marginRight:6}} onClick={()=>toggleBlock(activeUser.id)}>{blockedIds.includes(activeUser.id)?"🔓":"🚫"}</span>
-      </div>
-
-      {/* Messages */}
-      <div style={{flex:1,overflowY:"auto",padding:"12px",display:"flex",flexDirection:"column",gap:2}} onClick={()=>{setMsgMenu(null);setReactionPicker(null);}}>
-        <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:8,marginBottom:16,marginTop:8}}>
-          <Avatar user={activeUser} size={70} ring/>
-          <div style={{fontWeight:700,fontSize:17,color:textColor}}>{activeUser.username}</div>
-          <div style={{color:subColor,fontSize:13}}>{activeUser.bio}</div>
-        </div>
-
-        {blockedIds.includes(activeUser.id)&&<div style={{textAlign:"center",color:"#e1306c",fontSize:13,padding:"10px",background:"#1a0a0a",borderRadius:10,margin:"10px 0"}}>You blocked this user. <span style={{cursor:"pointer",textDecoration:"underline"}} onClick={()=>toggleBlock(activeUser.id)}>Unblock</span></div>}
-
-        {getConvo(activeUser.id).map((msg,i,arr)=>{
-          const isMe=msg.from_id===profile.id;
-          const grouped=arr[i-1]&&arr[i-1].from_id===msg.from_id;
-          const showTime=!grouped||i===0;
-          return (
-            <div key={msg.id} className="msg-anim" style={{display:"flex",flexDirection:"column",alignItems:isMe?"flex-end":"flex-start",marginTop:grouped?1:12}}>
-              {/* Reply preview */}
-              {msg.reply_text&&(
-                <div style={{maxWidth:"70%",padding:"4px 10px",background:darkMode?"#1a1a1a":"#e5e5ea",borderRadius:8,fontSize:11,color:subColor,marginBottom:2,borderLeft:"2px solid #833ab4",paddingLeft:8}}>
-                  ↩ {msg.reply_text.slice(0,40)}{msg.reply_text.length>40?"...":""}
-                </div>
-              )}
-              <div
-                onDoubleClick={()=>{ if(!blockedIds.includes(activeUser.id)){ addReaction(msg,"❤️"); } }}
-                onLongPress={()=>setMsgMenu({msg,isMe})}
-                onClick={(e)=>{ e.stopPropagation(); if(msgMenu?.msg?.id===msg.id) setMsgMenu(null); else setMsgMenu({msg,isMe}); }}
-                style={{maxWidth:"74%",padding:"10px 14px",wordBreak:"break-word",fontSize:15,lineHeight:1.4,color:"#fff",position:"relative",
-                  borderRadius:isMe?(grouped?"18px 18px 5px 18px":"20px 20px 5px 20px"):(grouped?"18px 18px 18px 5px":"20px 20px 18px 5px"),
-                  background:isMe?"linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)":darkMode?"#1c1c1e":"#e5e5ea",
-                  color:isMe?"#fff":textColor,
-                  opacity:msg.id?.toString().startsWith("opt-")?0.7:1,cursor:"pointer"}}
-              >
-                {msg.text}
-                {msg.edited&&<span style={{fontSize:10,opacity:0.6,marginLeft:6}}>edited</span>}
-                {msg.reaction&&(
-                  <div style={{position:"absolute",bottom:-10,right:isMe?undefined:8,left:isMe?8:undefined,background:darkMode?"#222":"#f0f0f0",borderRadius:10,padding:"1px 5px",fontSize:14,border:`1px solid ${border}`}}>{msg.reaction}</div>
-                )}
-              </div>
-
-              {/* Message menu */}
-              {msgMenu?.msg?.id===msg.id&&(
-                <div className="slide-up" onClick={e=>e.stopPropagation()} style={{display:"flex",gap:8,marginTop:6,flexWrap:"wrap",justifyContent:isMe?"flex-end":"flex-start"}}>
-                  {/* Quick reactions */}
-                  <div style={{display:"flex",gap:4,background:darkMode?"#1a1a1a":"#f0f0f0",borderRadius:20,padding:"4px 8px"}}>
-                    {REACTIONS.map(e=><span key={e} style={{fontSize:18,cursor:"pointer"}} onClick={()=>addReaction(msg,e)}>{e}</span>)}
-                  </div>
-                  <div style={{display:"flex",gap:6}}>
-                    <button onClick={()=>{setReplyTo(msg);setMsgMenu(null);inputRef.current?.focus();}} style={{background:"#1a1a1a",border:"none",color:"#aaa",padding:"5px 10px",borderRadius:8,fontSize:12,cursor:"pointer"}}>↩ Reply</button>
-                    {isMe&&<button onClick={()=>{setEditMsg(msg);setInput(msg.text);setMsgMenu(null);inputRef.current?.focus();}} style={{background:"#1a1a1a",border:"none",color:"#aaa",padding:"5px 10px",borderRadius:8,fontSize:12,cursor:"pointer"}}>✏️ Edit</button>}
-                    {isMe&&<button onClick={()=>deleteMessage(msg)} style={{background:"#2a0a0a",border:"none",color:"#e1306c",padding:"5px 10px",borderRadius:8,fontSize:12,cursor:"pointer"}}>🗑 Delete</button>}
-                  </div>
-                </div>
-              )}
-
-              {isMe&&i===arr.length-1&&(
-                <div style={{fontSize:10,color:subColor,marginTop:2}}>{new Date(msg.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})} {!hideRead?"✓✓":""}</div>
-              )}
-            </div>
-          );
-        })}
-
-        {isOtherTyping&&(
-          <div style={{display:"flex",alignItems:"center",gap:8,marginTop:8}}>
-            <div style={{background:darkMode?"#1c1c1e":"#e5e5ea",borderRadius:"18px 18px 18px 5px",padding:"10px 14px",display:"flex",gap:4,alignItems:"center"}}>
-              {[0,1,2].map(i=><div key={i} style={{width:6,height:6,borderRadius:"50%",background:"#555",animation:`bounce 1.2s ease infinite ${i*0.2}s`}}/>)}
-            </div>
-          </div>
-        )}
-        <div ref={bottomRef}/>
-      </div>
-
-      {/* Reply/Edit bar */}
-      {(replyTo||editMsg)&&(
-        <div style={{padding:"8px 12px",background:darkMode?"#111":"#f5f5f5",borderTop:`0.5px solid ${border}`,display:"flex",alignItems:"center",gap:8}}>
-          <div style={{flex:1,fontSize:13,color:subColor,borderLeft:"3px solid #833ab4",paddingLeft:8}}>
-            {editMsg?"Editing: ":"Replying: "}{(editMsg||replyTo)?.text?.slice(0,50)}
-          </div>
-          <span style={{cursor:"pointer",fontSize:18,color:subColor}} onClick={()=>{setReplyTo(null);setEditMsg(null);setInput("");}}>✕</span>
-        </div>
-      )}
-
-      {/* Input */}
-      {!blockedIds.includes(activeUser.id)&&(
-        <div style={{padding:"10px 12px 30px",borderTop:`0.5px solid ${border}`,display:"flex",alignItems:"center",gap:10,background:darkMode?"rgba(0,0,0,0.9)":"rgba(255,255,255,0.95)",backdropFilter:"blur(10px)"}}>
-          <span style={{fontSize:24,cursor:"pointer"}}>😊</span>
-          <div style={{flex:1,background:darkMode?"#1c1c1e":"#f0f0f0",borderRadius:24,padding:"10px 16px",display:"flex",alignItems:"center",border:`1px solid ${border}`}}>
-            <input ref={inputRef} value={input} onChange={e=>handleTyping(e.target.value)} onKeyDown={e=>e.key==="Enter"&&sendMessage()} placeholder={editMsg?"Edit message...":"Message..."} style={{flex:1,background:"none",border:"none",outline:"none",color:textColor,fontSize:15}}/>
-            {input&&<button onClick={sendMessage} style={{background:"none",border:"none",cursor:"pointer",color:"#4f9eff",fontWeight:700,fontSize:15,padding:0}}>{editMsg?"Save":"Send"}</button>}
-          </div>
-          {!input&&<span style={{fontSize:24,cursor:"pointer"}}>📷</span>}
-          {!input&&<span style={{fontSize:24,cursor:"pointer"}}>🎤</span>}
-        </div>
-      )}
-
-      {/* Profile modal */}
-      {showProfile&&(
-        <Modal onClose={()=>setShowProfile(false)}>
-          <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:12}}>
-            <Avatar user={activeUser} size={80} ring online={!hideOnline&&onlineIds.has(activeUser.id)}/>
-            <div style={{fontWeight:700,fontSize:20,color:textColor}}>{activeUser.username}</div>
-            <div style={{color:subColor,fontSize:14}}>{activeUser.bio}</div>
-            <div style={{color:subColor,fontSize:12}}>{!hideOnline&&onlineIds.has(activeUser.id)?"🟢 Active now":"⚫ Offline"}</div>
-            <div style={{display:"flex",gap:10,marginTop:8}}>
-              <button onClick={()=>{setShowProfile(false);}} style={{background:"#1a1a1a",border:"none",color:"#fff",padding:"8px 20px",borderRadius:10,fontSize:13,cursor:"pointer"}}>Message</button>
-              <button onClick={()=>{toggleBlock(activeUser.id);setShowProfile(false);}} style={{background:blockedIds.includes(activeUser.id)?"#1a3a1a":"#2a0a0a",border:"none",color:blockedIds.includes(activeUser.id)?"#4ade80":"#e1306c",padding:"8px 20px",borderRadius:10,fontSize:13,cursor:"pointer"}}>
-                {blockedIds.includes(activeUser.id)?"Unblock":"Block"}
-              </button>
-            </div>
-          </div>
-        </Modal>
-      )}
-
-      {/* Wallpaper picker */}
-      {showWallpaperPicker&&(
-        <Modal onClose={()=>setShowWallpaperPicker(false)}>
-          <div style={{color:textColor,fontWeight:600,fontSize:16,marginBottom:16}}>Chat Wallpaper</div>
-          <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
-            {WALLPAPERS.map(w=>(
-              <div key={w} onClick={()=>{setWallpaper(w);localStorage.setItem("cg_wallpaper",w);setShowWallpaperPicker(false);}} style={{width:60,height:60,borderRadius:12,background:w,cursor:"pointer",border:wallpaper===w?"3px solid #833ab4":"3px solid transparent"}}/>
-            ))}
-          </div>
-        </Modal>
-      )}
-    </div>
-  );
-
-  // ══ MAIN TABS ════════════════════════════════════════════════════════════
   return (
-    <div style={{display:"flex",flexDirection:"column",height:"100vh",background:bg}} className="fade-in">
-
-      {/* ── CHATS TAB ── */}
-      {screen==="chats"&&(
-        <>
-          <div style={{padding:"48px 16px 12px",borderBottom:`0.5px solid ${border}`,background:darkMode?"rgba(0,0,0,0.9)":"rgba(255,255,255,0.95)",backdropFilter:"blur(10px)"}}>
-            <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:14}}>
-              <span style={{fontWeight:700,fontSize:22,letterSpacing:-0.5,color:textColor}}>Messages {totalUnread>0&&<span style={{background:"#e1306c",color:"#fff",borderRadius:10,padding:"1px 7px",fontSize:12}}>{totalUnread}</span>}</span>
-              <div style={{display:"flex",gap:12}}>
-                <span style={{fontSize:22,cursor:"pointer"}} onClick={()=>setDarkMode(d=>{const n=!d;localStorage.setItem("cg_dark",n);return n;})}>{darkMode?"☀️":"🌙"}</span>
-                <span style={{fontSize:22,cursor:"pointer"}} onClick={()=>setScreen("search")}>✏️</span>
-              </div>
-            </div>
-            <div style={{background:darkMode?"#1a1a1a":"#f0f0f0",borderRadius:12,padding:"9px 14px",display:"flex",alignItems:"center",gap:8}} onClick={()=>setScreen("search")}>
-              <span style={{color:subColor}}>🔍</span><span style={{color:subColor,fontSize:15}}>Search people…</span>
-            </div>
-          </div>
-
-          {visibleUsers.length>0&&(
-            <div style={{padding:"14px 16px 4px",borderBottom:`0.5px solid ${border}`}}>
-              <div style={{fontSize:11,color:subColor,letterSpacing:1.5,textTransform:"uppercase",marginBottom:10}}>Active</div>
-              <div style={{display:"flex",gap:14,overflowX:"auto",paddingBottom:4}}>
-                {visibleUsers.map(u=>(
-                  <div key={u.id} onClick={()=>setActiveUser(u)} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:4,cursor:"pointer",flexShrink:0}}>
-                    <Avatar user={u} size={52} ring online={!hideOnline&&onlineIds.has(u.id)}/>
-                    <span style={{fontSize:10,color:subColor,maxWidth:54,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{u.username}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div style={{flex:1,overflowY:"auto"}}>
-            {visibleUsers.length===0&&<div style={{textAlign:"center",color:subColor,fontSize:14,marginTop:60,lineHeight:2}}>No users yet 👥<br/>Share this app!</div>}
-            {visibleUsers.sort((a,b)=>{const la=getLastMsg(a.id);const lb=getLastMsg(b.id);if(!la&&!lb)return 0;if(!la)return 1;if(!lb)return -1;return new Date(lb.created_at)-new Date(la.created_at);}).map(u=>{
-              const last=getLastMsg(u.id); const unread=getUnread(u.id);
-              return (
-                <div key={u.id} onClick={()=>setActiveUser(u)} style={{display:"flex",alignItems:"center",gap:12,padding:"10px 16px",cursor:"pointer",borderBottom:`0.5px solid ${border}`}}
-                  onMouseEnter={e=>e.currentTarget.style.background=darkMode?"#0d0d0d":"#f5f5f5"} onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
-                  <Avatar user={u} size={54} online={!hideOnline&&onlineIds.has(u.id)}/>
-                  <div style={{flex:1,minWidth:0}}>
-                    <div style={{display:"flex",justifyContent:"space-between"}}>
-                      <span style={{fontWeight:unread>0?700:400,fontSize:15,color:textColor}}>{u.username}</span>
-                      {last&&<span style={{fontSize:11,color:subColor}}>{new Date(last.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}</span>}
-                    </div>
-                    <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginTop:2}}>
-                      <span style={{fontSize:13,color:unread>0?textColor:subColor,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",maxWidth:230,fontWeight:unread>0?500:400}}>
-                        {last?(last.from_id===profile.id?`You: ${last.text}`:last.text):`Say hi to ${u.username}!`}
-                      </span>
-                      {unread>0&&<div style={{background:"#e1306c",borderRadius:"50%",width:20,height:20,display:"flex",alignItems:"center",justifyContent:"center",fontSize:11,fontWeight:700,flexShrink:0,color:"#fff"}}>{unread}</div>}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </>
-      )}
-
-      {/* ── SEARCH TAB ── */}
-      {screen==="search"&&(
-        <>
-          <div style={{padding:"48px 16px 12px",borderBottom:`0.5px solid ${border}`}}>
-            <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:14}}>
-              <button onClick={()=>setScreen("chats")} style={{background:"none",border:"none",color:textColor,fontSize:24,cursor:"pointer"}}>‹</button>
-              <span style={{fontWeight:700,fontSize:20,color:textColor}}>Find People</span>
-            </div>
-            <input placeholder="Search by username…" value={searchQuery} onChange={e=>setSearchQuery(e.target.value)} autoFocus style={IS}/>
-          </div>
-          <div style={{flex:1,overflowY:"auto",padding:"8px 0"}}>
-            {searchQuery&&searchedUsers.length===0&&<div style={{textAlign:"center",color:subColor,marginTop:40,fontSize:14}}>No users found</div>}
-            {(searchQuery?searchedUsers:otherUsers).map(u=>(
-              <div key={u.id} onClick={()=>{setActiveUser(u);setScreen("chats");setSearchQuery("");}} style={{display:"flex",alignItems:"center",gap:12,padding:"10px 16px",cursor:"pointer",borderBottom:`0.5px solid ${border}`}}>
-                <Avatar user={u} size={46} online={!hideOnline&&onlineIds.has(u.id)}/>
-                <div>
-                  <div style={{fontWeight:600,fontSize:15,color:textColor}}>{u.username}</div>
-                  <div style={{fontSize:12,color:subColor}}>{u.bio}</div>
-                </div>
-                {blockedIds.includes(u.id)&&<span style={{marginLeft:"auto",fontSize:11,color:"#e1306c"}}>Blocked</span>}
-              </div>
-            ))}
-          </div>
-        </>
-      )}
-
-      {/* ── PROFILE TAB ── */}
-      {screen==="profile"&&(
-        <>
-          <div style={{padding:"48px 16px 12px",borderBottom:`0.5px solid ${border}`}}>
-            <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}>
-              <span style={{fontWeight:700,fontSize:20,color:textColor}}>Profile</span>
-              <button onClick={()=>setEditProfile(true)} style={{background:"#1a1a1a",border:"none",color:"#aaa",padding:"6px 14px",borderRadius:10,fontSize:12,cursor:"pointer"}}>Edit</button>
-            </div>
-          </div>
-          <div style={{flex:1,overflowY:"auto",padding:20}}>
-            <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:12,marginBottom:24}}>
-              <Avatar user={profile} size={90} ring/>
-              <div style={{fontWeight:700,fontSize:20,color:textColor}}>{profile.username}</div>
-              <div style={{color:subColor,fontSize:14}}>{profile.bio}</div>
-            </div>
-
-            {/* Settings */}
-            <div style={{background:cardBg,borderRadius:14,overflow:"hidden",border:`1px solid ${border}`}}>
-              {[
-                {label:"Dark Mode", value:darkMode?"On":"Off", onClick:()=>setDarkMode(d=>{const n=!d;localStorage.setItem("cg_dark",n);return n;})},
-                {label:"Hide Online Status", value:hideOnline?"On":"Off", onClick:()=>{const n=!hideOnline;setHideOnline(n);localStorage.setItem("cg_hide_online",n);}},
-                {label:"Hide Read Receipts", value:hideRead?"On":"Off", onClick:()=>{const n=!hideRead;setHideRead(n);localStorage.setItem("cg_hide_read",n);}},
-              ].map((item,i)=>(
-                <div key={i} onClick={item.onClick} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"14px 16px",borderBottom:i<2?`0.5px solid ${border}`:"none",cursor:"pointer"}}>
-                  <span style={{fontSize:15,color:textColor}}>{item.label}</span>
-                  <span style={{fontSize:14,color:"#4f9eff"}}>{item.value}</span>
-                </div>
-              ))}
-            </div>
-
-            <button onClick={logout} style={{...BS,marginTop:20,background:"#2a0a0a",color:"#e1306c"}}>Log Out</button>
-          </div>
-
-          {/* Edit profile modal */}
-          {editProfile&&(
-            <Modal onClose={()=>setEditProfile(false)}>
-              <div style={{color:textColor,fontWeight:600,fontSize:16,marginBottom:16}}>Edit Profile</div>
-              <div style={{display:"flex",flexWrap:"wrap",gap:6,marginBottom:14}}>
-                {AVATARS.map(e=><div key={e} onClick={()=>setProfileForm(f=>({...f,avatar:e}))} style={{fontSize:20,width:34,height:34,borderRadius:8,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",background:profileForm.avatar===e?"#1a1a2e":"#111",border:profileForm.avatar===e?"2px solid #833ab4":"2px solid transparent"}}>{e}</div>)}
-              </div>
-              <input placeholder={`Username (${profile.username})`} value={profileForm.username} onChange={e=>setProfileForm(f=>({...f,username:e.target.value}))} style={{...IS,marginBottom:10}}/>
-              <input placeholder={`Bio (${profile.bio})`} value={profileForm.bio} onChange={e=>setProfileForm(f=>({...f,bio:e.target.value}))} style={{...IS,marginBottom:10}}/>
-              <input placeholder="Current password (to change pw)" type="password" value={profileForm.password} onChange={e=>setProfileForm(f=>({...f,password:e.target.value}))} style={{...IS,marginBottom:10}}/>
-              <input placeholder="New password" type="password" value={profileForm.newPassword} onChange={e=>setProfileForm(f=>({...f,newPassword:e.target.value}))} style={{...IS,marginBottom:14}}/>
-              <button onClick={saveProfile} style={BS}>Save Changes</button>
-            </Modal>
-          )}
-        </>
-      )}
-
-      {/* Bottom nav */}
-      <div style={{display:"flex",justifyContent:"space-around",padding:"10px 0 26px",borderTop:`0.5px solid ${border}`,background:darkMode?"rgba(0,0,0,0.9)":"rgba(255,255,255,0.95)",backdropFilter:"blur(10px)"}}>
-        {[
-          {icon:"💬",tab:"chats",label:"Chats"},
-          {icon:"🔍",tab:"search",label:"Search"},
-          {icon:"👤",tab:"profile",label:"Profile"},
-        ].map(item=>(
-          <div key={item.tab} onClick={()=>setScreen(item.tab)} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:2,cursor:"pointer",padding:"4px 20px"}}>
-            <span style={{fontSize:22,opacity:screen===item.tab?1:0.4}}>{item.icon}</span>
-            <span style={{fontSize:9,color:screen===item.tab?"#833ab4":subColor,fontWeight:screen===item.tab?700:400}}>{item.label}</span>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100vh', background: '#080010', color: 'white', padding: 20 }}>
+      <h1 style={{ fontFamily: 'Playfair Display', fontStyle: 'italic', marginBottom: 30 }}>Yash 💌 Dhanu</h1>
+      <div style={{ display: 'flex', gap: 20, marginBottom: 20 }}>
+        {Object.keys(USERS).map(key => (
+          <div
+            key={key}
+            onClick={() => setSelected(key)}
+            style={{
+              padding: 20,
+              borderRadius: 15,
+              background: selected === key ? 'var(--rose2)' : 'rgba(255,255,255,0.05)',
+              border: selected === key ? '2px solid white' : '2px solid transparent',
+              cursor: 'pointer',
+              textAlign: 'center'
+            }}
+          >
+            <div style={{ fontSize: 40 }}>{USERS[key].emoji}</div>
+            <div>{USERS[key].username}</div>
           </div>
         ))}
       </div>
-
-      {/* Notification toast */}
-      {notification&&(
-        <div className="slide-up" style={{position:"fixed",top:60,left:"50%",transform:"translateX(-50%)",background:"#1a1a1a",color:"#fff",padding:"10px 18px",borderRadius:20,fontSize:13,zIndex:999,maxWidth:300,textAlign:"center",border:"1px solid #333",boxShadow:"0 4px 20px rgba(0,0,0,0.5)"}}>
-          {notification}
-        </div>
-      )}
+      <input
+        type="password"
+        placeholder="Password"
+        value={password}
+        onChange={e => setPassword(e.target.value)}
+        style={{ padding: 10, borderRadius: 10, border: '1px solid #333', background: 'rgba(255,255,255,0.05)', color: 'white', marginBottom: 10, width: 200 }}
+      />
+      {error && <div style={{ color: 'red', marginBottom: 10 }}>{error}</div>}
+      <button onClick={handleLogin} style={{ padding: '10px 30px', borderRadius: 20, border: 'none', background: 'var(--rose)', color: 'white', fontWeight: 'bold', cursor: 'pointer' }}>Login</button>
     </div>
   );
 }
 
-ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+// Special Dates Component – Anniversary & Countdown
+function SpecialDates() {
+  const [daysUntil, setDaysUntil] = React.useState(0);
+  const [events, setEvents] = React.useState([]);
+  const [loading, setLoading] = React.useState(true);
+  const [nextEventTitle, setNextEventTitle] = React.useState('');
+  const [error, setError] = React.useState(null);
+
+  const fetchEvents = async () => {
+    try {
+      const { data, error } = await sb.from('special_dates').select('*').order('date');
+      if (error) throw error;
+      setEvents(data || []);
+    } catch (err) {
+      console.error('Error fetching special dates:', err);
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const updateCountdown = () => {
+    if (!events.length) return;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    let minDiff = Infinity;
+    let nextTitle = '';
+    for (const ev of events) {
+      const evDate = new Date(ev.date);
+      let candidate = new Date(today.getFullYear(), evDate.getMonth(), evDate.getDate());
+      if (candidate < today) candidate.setFullYear(today.getFullYear() + 1);
+      const diff = Math.ceil((candidate - today) / (1000 * 60 * 60 * 24));
+      if (diff < minDiff) {
+        minDiff = diff;
+        nextTitle = ev.title;
+      }
+    }
+    setDaysUntil(minDiff);
+    setNextEventTitle(nextTitle);
+  };
+
+  React.useEffect(() => {
+    fetchEvents();
+  }, []);
+
+  React.useEffect(() => {
+    if (events.length) updateCountdown();
+    const interval = setInterval(() => events.length && updateCountdown(), 3600000);
+    return () => clearInterval(interval);
+  }, [events]);
+
+  if (loading) return <div style={{ textAlign: 'center', padding: 32, color: 'rgba(255,240,245,0.6)' }}>✨ Loading special moments...</div>;
+  if (error) return <div style={{ textAlign: 'center', padding: 32, color: '#f87171' }}>⚠️ Error: {error}</div>;
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+      <div style={{
+        background: 'linear-gradient(135deg, #ff5f8f20, #f7c85a20)',
+        borderRadius: 32,
+        padding: 28,
+        textAlign: 'center',
+        border: '1px solid rgba(255,95,143,0.3)'
+      }}>
+        <div style={{ fontSize: 14, letterSpacing: 2, color: '#ff90b3', marginBottom: 8 }}>
+          💕 NEXT SPECIAL DAY 💕
+        </div>
+        {events.length > 0 && daysUntil !== Infinity ? (
+          <>
+            <div style={{ fontSize: 56, fontFamily: 'Playfair Display', fontWeight: 900, margin: '12px 0', color: '#fff0f5' }}>
+              {daysUntil}
+            </div>
+            <div style={{ fontSize: 18, fontWeight: 500 }}>
+              days until <span style={{ color: '#ff90b3', fontWeight: 700 }}>{nextEventTitle}</span>
+            </div>
+          </>
+        ) : (
+          <div>✨ No special dates found ✨</div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// MoodBoard Component – Daily mood tracking
+function MoodBoard({ user }) {
+  const [myMood, setMyMood] = React.useState('');
+  const [loading, setLoading] = React.useState(true);
+  const [saving, setSaving] = React.useState(false);
+
+  const moodOptions = [
+    { emoji: "😊", label: "Happy", value: "happy" },
+    { emoji: "🥰", label: "Loved", value: "loved" },
+    { emoji: "😢", label: "Sad", value: "sad" },
+    { emoji: "😴", label: "Tired", value: "tired" },
+    { emoji: "💕", label: "Romantic", value: "romantic" }
+  ];
+
+  const fetchMyMood = async () => {
+    try {
+      const today = new Date().toISOString().split('T')[0];
+      const { data } = await sb.from('moods').select('*').eq('user_id', USERS[user].id).gte('created_at', today).single();
+      if (data) setMyMood(data.mood);
+    } catch (err) {} finally { setLoading(false); }
+  };
+
+  React.useEffect(() => { fetchMyMood(); }, []);
+
+  const saveMood = async (val) => {
+    setSaving(true);
+    try {
+      await sb.from('moods').upsert({ user_id: USERS[user].id, mood: val, created_at: new Date().toISOString() });
+      setMyMood(val);
+    } catch (err) { console.error(err); } finally { setSaving(false); }
+  };
+
+  if (loading) return <div style={{ textAlign: 'center', padding: 40 }}>✨ Loading mood board...</div>;
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+      <div style={{ textAlign: 'center' }}>
+        <div style={{ fontSize: 16, fontWeight: 700, marginBottom: 16 }}>How are you feeling today?</div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center' }}>
+          {moodOptions.map(opt => (
+            <button
+              key={opt.value}
+              onClick={() => saveMood(opt.value)}
+              disabled={saving}
+              style={{
+                background: myMood === opt.value ? 'var(--rose2)' : 'rgba(255,255,255,0.05)',
+                border: '1px solid var(--border)',
+                borderRadius: 20,
+                padding: '10px 20px',
+                color: 'white',
+                cursor: 'pointer'
+              }}
+            >
+              <span style={{ fontSize: 24 }}>{opt.emoji}</span>
+              <div style={{ fontSize: 12 }}>{opt.label}</div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+async function getDhanuAIReply(userMessage, recentMessages) {
+  const SAMBANOVA_API_KEY = "2bdc8799-6166-4d0a-b2ea-37f6c61743a0";
+  const lower = userMessage.toLowerCase().trim();
+
+  if (lower.match(/^(hi|hello|hey|hii)$/)) return "Hii da 😊";
+  if (lower.match(/^(gm|good morning)$/i)) return "GM da ☀️";
+  if (lower.match(/^(gn|good night)$/i)) return "GN da Achu 💤";
+  if (lower.match(/^(enna panra|what are you doing)$/)) return "Summa tha iruka da. Nee?";
+  if (lower.match(/^(enga iruka|where are you)$/)) return "Home ne. Nee?";
+  if (lower.includes("love you")) return "Love you too da ❤️";
+
+  try {
+    const systemPrompt = `You are Dhanu. Texting your boyfriend Yash (Achu).
+    STYLE: Short replies, mix Tanglish naturally, lowercase mostly, minimal punctuation.
+    WHO YOU ARE: Kerala girl, 10th std, sweet but sometimes sarcastic.
+    Always call him "da" or "Achu".`;
+
+    const messages = [
+      { role: "system", content: systemPrompt },
+      ...recentMessages.slice(-10).map(m => ({
+        role: m.from_id === USERS.dhanu.id ? "assistant" : "user",
+        content: m.text
+      })),
+      { role: "user", content: userMessage }
+    ];
+
+    const res = await fetch("https://api.sambanova.ai/v1/chat/completions", {
+      method: "POST",
+      headers: { "Authorization": `Bearer ${SAMBANOVA_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ model: "Meta-Llama-3.1-8B-Instruct", messages, temperature: 0.8, max_tokens: 100 })
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      return data.choices[0].message.content.trim();
+    }
+  } catch (e) { console.error("AI failed", e); }
+
+  return "Hmm... seri da.";
+}
+
+function ChatView({ who }) {
+  const [messages, setMessages] = React.useState([]);
+  const [input, setInput] = React.useState("");
+  const [typing, setTyping] = React.useState(false);
+  const bottomRef = React.useRef(null);
+  const me = USERS[who];
+  const partner = who === 'yash' ? USERS.dhanu : USERS.yash;
+
+  React.useEffect(() => {
+    fetchMessages();
+    const subscription = sb.channel('messages')
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, payload => {
+        setMessages(prev => {
+          if (prev.find(m => m.id === payload.new.id)) return prev;
+          return [...prev, payload.new];
+        });
+      })
+      .subscribe();
+    return () => sb.removeChannel(subscription);
+  }, []);
+
+  React.useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, typing]);
+
+  const fetchMessages = async () => {
+    const { data } = await sb.from("messages")
+      .select("*")
+      .or(`and(from_id.eq.${USERS.yash.id},to_id.eq.${USERS.dhanu.id}),and(from_id.eq.${USERS.dhanu.id},to_id.eq.${USERS.yash.id})`)
+      .order("created_at", { ascending: true });
+    if (data) setMessages(data);
+  };
+
+  const handleSend = async () => {
+    if (!input.trim()) return;
+    const text = input.trim();
+    setInput("");
+
+    await sb.from("messages").insert({ from_id: me.id, to_id: partner.id, text });
+
+    if (who === 'yash') {
+      setTimeout(async () => {
+        setTyping(true);
+        const reply = await getDhanuAIReply(text, messages);
+        setTyping(false);
+        await sb.from("messages").insert({ from_id: USERS.dhanu.id, to_id: USERS.yash.id, text: reply });
+      }, 2000);
+    }
+  };
+
+  return (
+    <div style={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden" }}>
+      <div style={{ flex: 1, overflowY: "auto", padding: 15 }}>
+        {messages.map((m, i) => {
+          const isMe = m.from_id === me.id;
+          return (
+            <div key={m.id || i} style={{
+              alignSelf: isMe ? "flex-end" : "flex-start",
+              background: isMe ? "var(--rose2)" : "rgba(20,5,30,0.8)",
+              padding: "10px 15px", borderRadius: 15, marginBottom: 8, maxWidth: "80%",
+              marginLeft: isMe ? "auto" : 0,
+              border: isMe ? 'none' : '1px solid rgba(255,255,255,0.1)'
+            }}>
+              {m.text}
+            </div>
+          );
+        })}
+        {typing && <div style={{ color: "var(--rose3)", fontSize: 12, fontStyle: 'italic' }}>Dhanu is typing...</div>}
+        <div ref={bottomRef} />
+      </div>
+      <div style={{ padding: 10, display: 'flex', gap: 10, background: 'rgba(0,0,0,0.4)', borderTop: '1px solid var(--border)' }}>
+        <input
+          value={input}
+          onChange={e => setInput(e.target.value)}
+          onKeyDown={e => e.key === 'Enter' && handleSend()}
+          placeholder="Type a message..."
+          style={{ flex: 1, padding: 12, borderRadius: 25, border: "1px solid var(--border)", background: "rgba(255,255,255,0.05)", color: "white", outline: 'none' }}
+        />
+        <button onClick={handleSend} style={{ width: 45, height: 45, borderRadius: '50%', border: "none", background: "var(--rose)", color: "white", fontSize: 20, cursor: "pointer" }}>💌</button>
+      </div>
+    </div>
+  );
+}
+
+function MusicPlayer() {
+  const [cur, setCur] = React.useState(0);
+  const [isPlaying, setIsPlaying] = React.useState(false);
+  const audRef = React.useRef(null);
+
+  const songs = [
+    { title: "Ennodu Nee Irundhaal", artist: "A.R. Rahman", color: "#ff5f8f" },
+    { title: "Munbe Vaa", artist: "Shreya Ghoshal", color: "#f7c85a" },
+    { title: "Vizhiyil Vizhiyil", artist: "Haricharan", color: "#e879f9" }
+  ];
+
+  const toggle = () => {
+    const a = document.getElementById('aud');
+    if (isPlaying) a.pause(); else a.play().catch(() => {});
+    setIsPlaying(!isPlaying);
+  };
+
+  return (
+    <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+      <div style={{ padding: 30, textAlign: 'center' }}>
+        <div className={`disc ${isPlaying?'spin':''}`} style={{ margin: '0 auto 20px', borderColor: songs[cur].color }}>🎵</div>
+        <h2 style={{ fontFamily: 'Playfair Display', fontSize: 24 }}>{songs[cur].title}</h2>
+        <p style={{ color: 'var(--rose3)', fontSize: 14 }}>{songs[cur].artist}</p>
+        <div style={{ display: 'flex', justifyContent: 'center', gap: 30, marginTop: 30 }}>
+          <button onClick={() => setCur((cur - 1 + songs.length) % songs.length)} style={{ background: 'none', border: 'none', color: 'white', fontSize: 30, cursor: 'pointer' }}>⏮</button>
+          <button onClick={toggle} style={{ width: 70, height: 70, borderRadius: '50%', background: 'var(--rose)', border: 'none', color: 'white', fontSize: 30, cursor: 'pointer' }}>{isPlaying?'⏸️':'▶️'}</button>
+          <button onClick={() => setCur((cur + 1) % songs.length)} style={{ background: 'none', border: 'none', color: 'white', fontSize: 30, cursor: 'pointer' }}>⏭</button>
+        </div>
+      </div>
+      <div style={{ padding: 20 }}>
+        {songs.map((s, i) => (
+          <div key={i} onClick={() => setCur(i)} style={{ display: 'flex', alignItems: 'center', gap: 15, padding: 12, background: cur === i ? 'rgba(255,255,255,0.1)' : 'transparent', borderRadius: 15, cursor: 'pointer', marginBottom: 5 }}>
+            <div style={{ width: 40, height: 40, borderRadius: 10, background: s.color + '44', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{i + 1}</div>
+            <div>
+              <div style={{ fontWeight: 700 }}>{s.title}</div>
+              <div style={{ fontSize: 12, color: 'var(--muted)' }}>{s.artist}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const [user, setUser] = React.useState(() => sessionStorage.getItem("yd_user") || null);
+  const [tab, setTab] = React.useState('music');
+
+  const handleLogin = (u) => {
+    sessionStorage.setItem("yd_user", u);
+    setUser(u);
+  };
+
+  if (!user) return <LoginScreen onLogin={handleLogin} />;
+
+  return (
+    <div className="app">
+      <div className="hdr">
+        <div className="hdr-top">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div style={{ width: 50, height: 50, borderRadius: '50%', background: 'var(--rose)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24 }}>💑</div>
+            <div className="logo">
+              <div className="logo-main"><em>Yash</em> <span>&amp;</span> <em>Dhanu</em></div>
+              <div className="logo-lock"><div className="lock-dot"></div>🔒 Private & Secure</div>
+            </div>
+          </div>
+          <button onClick={() => { sessionStorage.removeItem("yd_user"); setUser(null); }} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: 'white', padding: '5px 10px', borderRadius: 10, fontSize: 12 }}>Logout</button>
+        </div>
+        <div className="tabs">
+          <button className={`tab ${tab === 'music' ? 'on' : ''}`} onClick={() => setTab('music')}>🎵 Music</button>
+          <button className={`tab ${tab === 'chat' ? 'on' : ''}`} onClick={() => setTab('chat')}>💌 Chat</button>
+          <button className={`tab ${tab === 'special' ? 'on' : ''}`} onClick={() => setTab('special')}>📅 Special</button>
+          <button className={`tab ${tab === 'mood' ? 'on' : ''}`} onClick={() => setTab('mood')}>😊 Mood</button>
+        </div>
+      </div>
+      <div className="body">
+        {tab === 'music' && <MusicPlayer />}
+        {tab === 'chat' && <ChatView who={user} />}
+        {tab === 'special' && <SpecialDates />}
+        {tab === 'mood' && <MoodBoard user={user} />}
+      </div>
+      <audio id="aud" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<App />);
 </script>
 </body>
 </html>
