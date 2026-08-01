@@ -193,15 +193,31 @@ function App() {
   };
 
   const deleteMessage = async(msg)=>{
-    await sb.from("messages").delete().eq("id",msg.id);
+    const originalMessages = [...messages];
     setMessages(prev=>prev.filter(m=>m.id!==msg.id));
-    setMsgMenu(null); showNotif("Message deleted");
+    setMsgMenu(null);
+    const {error} = await sb.from("messages").delete().eq("id",msg.id);
+    if(error){
+      setMessages(originalMessages);
+      showNotif("Failed to delete message");
+    } else {
+      showNotif("Message deleted");
+    }
   };
 
   const addReaction = async(msg,emoji)=>{
-    await sb.from("messages").update({reaction:emoji}).eq("id",msg.id);
+    const otherId = msg.from_id === profile.id ? msg.to_id : msg.from_id;
+    if(blockedIds.includes(otherId)) return showNotif("Unblock user to react");
+
+    const originalMessages = [...messages];
     setMessages(prev=>prev.map(m=>m.id===msg.id?{...m,reaction:emoji}:m));
     setReactionPicker(null); setMsgMenu(null);
+
+    const {error} = await sb.from("messages").update({reaction:emoji}).eq("id",msg.id);
+    if(error){
+      setMessages(originalMessages);
+      showNotif("Failed to add reaction");
+    }
   };
 
   const handleTyping=(val)=>{
